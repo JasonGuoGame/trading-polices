@@ -111,14 +111,14 @@ def get_stocks_above_vwap(
 
 
 if __name__ == '__main__':
-    TARGET_DATE = '2026-09-08'     
+    TARGET_DATE = '2026-09-29'     
     
     # 筛选：全天 90% 以上时间在均线上 + 全天涨幅 <= 3.0%
     df_res = get_stocks_above_vwap(
-        sector_input='工业金属', 
+        sector_input='化学制药', 
         trade_date=TARGET_DATE, 
-        threshold=0.90,      # 90% 均线上
-        max_pct_chg=3.0,     # 涨幅不超过 3%
+        threshold=0.80,      # 90% 均线上
+        max_pct_chg=4.0,     # 涨幅不超过 3%
         exact_match=False
     )
     

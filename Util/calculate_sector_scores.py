@@ -153,38 +153,47 @@ def calculate_sector_scores_v4():
     # to official sector name
     # ---------------------------------------------------------
 
-    def map_to_official(db_name):
-        # 统一清洗两边的名称（去除“行业-”、“概念-”、“概念”、“行业”等后缀/前缀）
-        clean_name = (
-            db_name.replace("行业-", "")
-            .replace("概念-", "")
-            .replace("Ⅱ", "")
-            .replace("Ⅲ", "")
-            .replace("概念", "")
-            .replace("行业", "")
-            .strip()
-        )
-
-        if not clean_name:
+    def map_to_official(raw_db_name, official_sector_list):
+        """
+        将数据库中的原始板块名映射到官方板块名列表
+        """
+        if not raw_db_name or pd.isna(raw_db_name):
             return None
+        
+        # 1. 基础清洗：去除常见前缀与后缀
+        clean_name = str(raw_db_name).strip()
+        for prefix in ["行业-", "概念-", "申万-", "中信-"]:
+            if clean_name.startswith(prefix):
+                clean_name = clean_name[len(prefix):]
+                
+        for suffix in ["Ⅱ", "Ⅲ", "概念", "行业"]:
+            if clean_name.endswith(suffix):
+                clean_name = clean_name[:-len(suffix)]
+                
+        clean_name = clean_name.strip()
 
-        # 优先精确/双向包含校验
+        # 2. 完全匹配优先（避免子集/细分板块干扰）
         for off_name in official_sector_list:
-            clean_off_name = off_name.replace("概念", "").replace("行业", "").strip()
+            clean_off = off_name.replace("概念", "").replace("行业", "").strip()
+            if clean_name == clean_off or clean_name == off_name:
+                return off_name
 
-            # 如果清洗后的名称一致，或者存在相互包含关系
-            if (
-                clean_name == clean_off_name
-                or clean_name in off_name
-                or off_name in clean_name
-            ):
-                return off_name  # 返回资金流表中对应的官方板块名称 (如 'MLCC概念')
+        # 3. 语义归一/子行业向上映射（针对风电整机、风电零部件等子板块）
+        # 如果官方列表里只有 '风电设备'，但数据库里是 '风电零部件' 或 '风电整机'
+        if "风电设备" in official_sector_list and ("风电" in clean_name or "风机" in clean_name):
+            return "风电设备"
 
+        # 4. 兜底模糊包含匹配
+        for off_name in official_sector_list:
+            clean_off = off_name.replace("概念", "").replace("行业", "").strip()
+            if clean_name in clean_off or clean_off in clean_name:
+                return off_name
+                
         return None
 
     df_k_raw['official_name'] = (
         df_k_raw['raw_db_sector_name']
-        .apply(map_to_official)
+        .apply(map_to_official, args=(official_sector_list,))
     )
 
     df_k = df_k_raw.dropna(
@@ -332,51 +341,21 @@ def calculate_sector_scores_v4():
     # Calculate limit-up status
     # =========================================================
 
-    df_k['is_limit'] = df_k.apply(
-        lambda r:
+    def check_is_limit(row):
+        limit_price = round(row['prev_close'] * (1 + get_limit_threshold(row['symbol']) / 100), 2)
+        return row['close'] >= limit_price or np.isclose(row['close'], limit_price, atol=1e-3)
 
-            r['close']
-            >=
-            round(
-                r['prev_close']
-                *
-                (
-                    1
-                    +
-                    get_limit_threshold(
-                        r['symbol']
-                    ) / 100
-                ),
-                2
-            ),
-
-        axis=1
-    )
+    df_k['is_limit'] = df_k.apply(check_is_limit, axis=1)
 
     # =========================================================
     # Calculate hit-limit status
     # =========================================================
 
-    df_k['hit_limit'] = df_k.apply(
-        lambda r:
+    def check_hit_limit(row):
+        limit_price = round(row['prev_close'] * (1 + get_limit_threshold(row['symbol']) / 100), 2)
+        return row['high'] >= limit_price or np.isclose(row['high'], limit_price, atol=1e-3)
 
-            r['high']
-            >=
-            round(
-                r['prev_close']
-                *
-                (
-                    1
-                    +
-                    get_limit_threshold(
-                        r['symbol']
-                    ) / 100
-                ),
-                2
-            ),
-
-        axis=1
-    )
+    df_k['hit_limit'] = df_k.apply(check_hit_limit, axis=1)
 
     # =========================================================
     # Step C
