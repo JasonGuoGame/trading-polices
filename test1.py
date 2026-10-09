@@ -84,7 +84,7 @@ def get_stocks_above_vwap(
 if __name__ == '__main__':
     # 尝试运行修复后的代码（如果你的 volume 单位是“手”，保持 volume_in_lots=True）
     df_res = get_stocks_above_vwap(
-        sector_input='汽车整车', 
+        sector_input='生物制品', 
         trade_date='2026-09-29', 
         threshold=0.90,
         volume_in_lots=True

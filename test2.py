@@ -127,10 +127,10 @@ def get_stocks_in_vwap_band(
 
 if __name__ == '__main__':
     df_res = get_stocks_in_vwap_band(
-        sector_input='贵金属', 
-        trade_date='2026-09-09', 
+        sector_input='化学制药', 
+        trade_date='2026-09-29', 
         band_pct=0.8,        # 均线 ±1.0%
-        threshold=0.90,      # 90% 时间在区间内
+        threshold=0.70,      # 90% 时间在区间内
         max_pct_chg=3.0,     # 全天涨幅 <= 3%
         red_only=True,       # 要求收盘红盘
         exact_match=False
