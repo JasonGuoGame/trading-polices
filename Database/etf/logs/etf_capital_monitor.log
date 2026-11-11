@@ -1,0 +1,179 @@
+2026-11-09 18:31:25,478 [INFO] ======================================================================
+2026-11-09 18:31:25,478 [INFO] 国家队宽基ETF资金行为监控系统启动
+2026-11-09 18:31:25,478 [INFO] ======================================================================
+2026-11-09 18:31:25,522 [INFO] 加载ETF监控池：11只
+2026-11-09 18:31:25,522 [INFO] ETF: 510300 | 沪深300ETF | 指数分类: 沪深300 | 权重: 1.0
+2026-11-09 18:31:25,523 [INFO] ETF: 510310 | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-09 18:31:25,523 [INFO] ETF: 510330 | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-09 18:31:25,523 [INFO] ETF: 159919 | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-09 18:31:25,523 [INFO] ETF: 510050 | 上证50ETF | 指数分类: 上证50 | 权重: 1.0
+2026-11-09 18:31:25,524 [INFO] ETF: 510500 | 中证500ETF | 指数分类: 中证500 | 权重: 1.0
+2026-11-09 18:31:25,524 [INFO] ETF: 512100 | 中证1000ETF | 指数分类: 中证1000 | 权重: 1.0
+2026-11-09 18:31:25,524 [INFO] ETF: 159845 | 中证1000ETF | 指数分类: 中证1000 | 权重: 0.5
+2026-11-09 18:31:25,524 [INFO] ETF: 159915 | 创业板ETF | 指数分类: 创业板 | 权重: 1.0
+2026-11-09 18:31:25,524 [INFO] ETF: 588000 | 科创50ETF | 指数分类: 科创50 | 权重: 1.0
+2026-11-09 18:31:25,524 [INFO] ETF: 563360 | 中证A500ETF | 指数分类: 中证A500 | 权重: 1.0
+2026-11-09 18:31:25,528 [ERROR] ETF资金行为监控失败：没有找到监控池全部ETF行情完整的交易日。请检查ETF代码格式、行情更新情况和监控池配置。
+Traceback (most recent call last):
+  File "c:\ws\trading-polices\Database\etf\ETF_CAPITAL_MONITOR.py", line 892, in main
+    trade_date = get_latest_complete_trade_date(
+        conn, pool
+    )
+  File "c:\ws\trading-polices\Database\etf\ETF_CAPITAL_MONITOR.py", line 200, in get_latest_complete_trade_date
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: 没有找到监控池全部ETF行情完整的交易日。请检查ETF代码格式、行情更新情况和监控池配置。
+2026-11-09 18:44:43,259 [INFO] ======================================================================
+2026-11-09 18:44:43,259 [INFO] 国家队宽基ETF资金行为监控系统启动
+2026-11-09 18:44:43,259 [INFO] ======================================================================
+2026-11-09 18:44:43,287 [INFO] 加载ETF监控池：11只
+2026-11-09 18:44:43,287 [INFO] ETF: 510300.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 1.0
+2026-11-09 18:44:43,288 [INFO] ETF: 510310.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-09 18:44:43,288 [INFO] ETF: 510330.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-09 18:44:43,288 [INFO] ETF: 159919.SZ | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-09 18:44:43,288 [INFO] ETF: 510050.SH | 上证50ETF | 指数分类: 上证50 | 权重: 1.0
+2026-11-09 18:44:43,288 [INFO] ETF: 510500.SH | 中证500ETF | 指数分类: 中证500 | 权重: 1.0
+2026-11-09 18:44:43,289 [INFO] ETF: 512100.SH | 中证1000ETF | 指数分类: 中证1000 | 权重: 1.0
+2026-11-09 18:44:43,289 [INFO] ETF: 159845.SZ | 中证1000ETF | 指数分类: 中证1000 | 权重: 0.5
+2026-11-09 18:44:43,289 [INFO] ETF: 159915.SZ | 创业板ETF | 指数分类: 创业板 | 权重: 1.0
+2026-11-09 18:44:43,289 [INFO] ETF: 588000.SH | 科创50ETF | 指数分类: 科创50 | 权重: 1.0
+2026-11-09 18:44:43,289 [INFO] ETF: 563360.SH | 中证A500ETF | 指数分类: 中证A500 | 权重: 1.0
+2026-11-09 18:44:43,293 [INFO] 最新完整交易日：2026-11-09
+2026-11-09 18:44:43,302 [INFO] 读取ETF日线完成：209条，涉及11只ETF
+2026-11-09 18:44:43,310 [INFO] 生成ETF个体监控结果：11条
+2026-11-09 18:44:43,320 [INFO] 市场汇总：{'trade_date': datetime.date(2026, 11, 9), 'etf_count': 11, 'active_index_count': 7, 'abnormal_volume_count': 0, 'support_count': 0, 'sell_pressure_count': 0, 'support_score': np.float64(4.37), 'sell_pressure_score': np.float64(29.89), 'market_signal': 'NORMAL', 'market_description': '宽基ETF整体表现正常，暂未出现明显异常'}
+2026-11-09 18:44:43,324 [ERROR] ETF资金行为监控失败：nan can not be used with MySQL
+Traceback (most recent call last):
+  File "c:\ws\trading-polices\Database\etf\ETF_CAPITAL_MONITOR.py", line 933, in main
+    save_etf_monitor_result(conn, etf_result)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "c:\ws\trading-polices\Database\etf\ETF_CAPITAL_MONITOR.py", line 611, in save_etf_monitor_result
+    cursor.executemany(sql, data)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\ws\trading-polices\.venv\Lib\site-packages\pymysql\cursors.py", line 182, in executemany
+    return self._do_execute_many(
+           ~~~~~~~~~~~~~~~~~~~~~^
+        q_prefix,
+        ^^^^^^^^^
+    ...<4 lines>...
+        self._get_db().encoding,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\ws\trading-polices\.venv\Lib\site-packages\pymysql\cursors.py", line 211, in _do_execute_many
+    v = values % escape(arg, conn)
+                 ~~~~~~^^^^^^^^^^^
+  File "C:\ws\trading-polices\.venv\Lib\site-packages\pymysql\cursors.py", line 104, in _escape_args
+    return {key: conn.literal(val) for (key, val) in args.items()}
+                 ~~~~~~~~~~~~^^^^^
+  File "C:\ws\trading-polices\.venv\Lib\site-packages\pymysql\connections.py", line 542, in literal
+    return self.escape(obj, self.encoders)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\ws\trading-polices\.venv\Lib\site-packages\pymysql\connections.py", line 535, in escape
+    return converters.escape_item(obj, self.charset, mapping=mapping)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\ws\trading-polices\.venv\Lib\site-packages\pymysql\converters.py", line 25, in escape_item
+    val = encoder(val, mapping)
+  File "C:\ws\trading-polices\.venv\Lib\site-packages\pymysql\converters.py", line 56, in escape_float
+    raise ProgrammingError("%s can not be used with MySQL" % s)
+pymysql.err.ProgrammingError: nan can not be used with MySQL
+2026-11-09 18:46:53,216 [INFO] ======================================================================
+2026-11-09 18:46:53,216 [INFO] 国家队宽基ETF资金行为监控系统启动
+2026-11-09 18:46:53,216 [INFO] ======================================================================
+2026-11-09 18:46:53,230 [INFO] 加载ETF监控池：11只
+2026-11-09 18:46:53,231 [INFO] ETF: 510300.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 1.0
+2026-11-09 18:46:53,231 [INFO] ETF: 510310.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-09 18:46:53,231 [INFO] ETF: 510330.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-09 18:46:53,231 [INFO] ETF: 159919.SZ | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-09 18:46:53,232 [INFO] ETF: 510050.SH | 上证50ETF | 指数分类: 上证50 | 权重: 1.0
+2026-11-09 18:46:53,232 [INFO] ETF: 510500.SH | 中证500ETF | 指数分类: 中证500 | 权重: 1.0
+2026-11-09 18:46:53,232 [INFO] ETF: 512100.SH | 中证1000ETF | 指数分类: 中证1000 | 权重: 1.0
+2026-11-09 18:46:53,232 [INFO] ETF: 159845.SZ | 中证1000ETF | 指数分类: 中证1000 | 权重: 0.5
+2026-11-09 18:46:53,232 [INFO] ETF: 159915.SZ | 创业板ETF | 指数分类: 创业板 | 权重: 1.0
+2026-11-09 18:46:53,232 [INFO] ETF: 588000.SH | 科创50ETF | 指数分类: 科创50 | 权重: 1.0
+2026-11-09 18:46:53,233 [INFO] ETF: 563360.SH | 中证A500ETF | 指数分类: 中证A500 | 权重: 1.0
+2026-11-09 18:46:53,235 [INFO] 最新完整交易日：2026-11-09
+2026-11-09 18:46:53,243 [INFO] 读取ETF日线完成：209条，涉及11只ETF
+2026-11-09 18:46:53,250 [INFO] 生成ETF个体监控结果：11条
+2026-11-09 18:46:53,258 [INFO] 市场汇总：{'trade_date': datetime.date(2026, 11, 9), 'etf_count': 11, 'active_index_count': 7, 'abnormal_volume_count': 0, 'support_count': 0, 'sell_pressure_count': 0, 'support_score': np.float64(4.37), 'sell_pressure_score': np.float64(29.89), 'market_signal': 'NORMAL', 'market_description': '宽基ETF整体表现正常，暂未出现明显异常'}
+2026-11-09 18:46:53,279 [INFO] ETF个体结果写入完成：11条
+2026-11-09 18:46:53,283 [INFO] 市场级别结果写入完成
+2026-11-09 18:46:53,287 [INFO] 数据库事务提交成功
+2026-11-09 18:46:53,292 [INFO] ETF资金行为监控完成
+2026-11-10 19:04:05,038 [INFO] ======================================================================
+2026-11-10 19:04:05,038 [INFO] 国家队宽基ETF资金行为监控系统启动
+2026-11-10 19:04:05,038 [INFO] ======================================================================
+2026-11-10 19:04:05,073 [INFO] 加载ETF监控池：11只
+2026-11-10 19:04:05,075 [INFO] ETF: 510300.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 1.0
+2026-11-10 19:04:05,075 [INFO] ETF: 510310.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-10 19:04:05,075 [INFO] ETF: 510330.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-10 19:04:05,075 [INFO] ETF: 159919.SZ | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-10 19:04:05,075 [INFO] ETF: 510050.SH | 上证50ETF | 指数分类: 上证50 | 权重: 1.0
+2026-11-10 19:04:05,076 [INFO] ETF: 510500.SH | 中证500ETF | 指数分类: 中证500 | 权重: 1.0
+2026-11-10 19:04:05,076 [INFO] ETF: 512100.SH | 中证1000ETF | 指数分类: 中证1000 | 权重: 1.0
+2026-11-10 19:04:05,076 [INFO] ETF: 159845.SZ | 中证1000ETF | 指数分类: 中证1000 | 权重: 0.5
+2026-11-10 19:04:05,076 [INFO] ETF: 159915.SZ | 创业板ETF | 指数分类: 创业板 | 权重: 1.0
+2026-11-10 19:04:05,076 [INFO] ETF: 588000.SH | 科创50ETF | 指数分类: 科创50 | 权重: 1.0
+2026-11-10 19:04:05,077 [INFO] ETF: 563360.SH | 中证A500ETF | 指数分类: 中证A500 | 权重: 1.0
+2026-11-10 19:04:05,083 [INFO] 最新完整交易日：2026-11-10
+2026-11-10 19:04:05,099 [INFO] 读取ETF日线完成：220条，涉及11只ETF
+2026-11-10 19:04:05,114 [INFO] 生成ETF个体监控结果：11条
+2026-11-10 19:04:05,124 [INFO] 市场汇总：{'trade_date': datetime.date(2026, 11, 10), 'etf_count': 11, 'active_index_count': 7, 'abnormal_volume_count': 0, 'support_count': 0, 'sell_pressure_count': 0, 'support_score': np.float64(5.39), 'sell_pressure_score': np.float64(30.11), 'market_signal': 'NORMAL', 'market_description': '宽基ETF整体表现正常，暂未出现明显异常'}
+2026-11-10 19:04:05,133 [INFO] ETF个体结果写入完成：11条
+2026-11-10 19:04:05,136 [INFO] 市场级别结果写入完成
+2026-11-10 19:04:05,142 [INFO] 数据库事务提交成功
+2026-11-10 19:04:05,149 [INFO] ETF资金行为监控完成
+2026-11-10 19:58:06,466 [INFO] ======================================================================
+2026-11-10 19:58:06,466 [INFO] 国家队宽基ETF资金行为监控系统启动
+2026-11-10 19:58:06,467 [INFO] ======================================================================
+2026-11-10 19:58:06,500 [INFO] 加载ETF监控池：11只
+2026-11-10 19:58:06,500 [INFO] ETF: 510300.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 1.0
+2026-11-10 19:58:06,500 [INFO] ETF: 510310.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-10 19:58:06,501 [INFO] ETF: 510330.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-10 19:58:06,501 [INFO] ETF: 159919.SZ | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-10 19:58:06,501 [INFO] ETF: 510050.SH | 上证50ETF | 指数分类: 上证50 | 权重: 1.0
+2026-11-10 19:58:06,501 [INFO] ETF: 510500.SH | 中证500ETF | 指数分类: 中证500 | 权重: 1.0
+2026-11-10 19:58:06,501 [INFO] ETF: 512100.SH | 中证1000ETF | 指数分类: 中证1000 | 权重: 1.0
+2026-11-10 19:58:06,501 [INFO] ETF: 159845.SZ | 中证1000ETF | 指数分类: 中证1000 | 权重: 0.5
+2026-11-10 19:58:06,501 [INFO] ETF: 159915.SZ | 创业板ETF | 指数分类: 创业板 | 权重: 1.0
+2026-11-10 19:58:06,501 [INFO] ETF: 588000.SH | 科创50ETF | 指数分类: 科创50 | 权重: 1.0
+2026-11-10 19:58:06,502 [INFO] ETF: 563360.SH | 中证A500ETF | 指数分类: 中证A500 | 权重: 1.0
+2026-11-10 19:58:06,504 [INFO] 最新完整交易日：2026-11-10
+2026-11-10 19:58:06,505 [ERROR] ETF资金行为监控失败：unsupported operand type(s) for -: 'str' and 'datetime.timedelta'
+Traceback (most recent call last):
+  File "c:\ws\trading-polices\Database\etf\ETF_CAPITAL_MONITOR.py", line 955, in main
+    df = load_etf_daily_data(
+        conn, pool, "2026-11-06"
+    )
+  File "c:\ws\trading-polices\Database\etf\ETF_CAPITAL_MONITOR.py", line 227, in load_etf_daily_data
+    start_date = trade_date - timedelta(
+                 ~~~~~~~~~~~^~~~~~~~~~~~
+        days=LOOKBACK_CALENDAR_DAYS
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    )
+    ~
+TypeError: unsupported operand type(s) for -: 'str' and 'datetime.timedelta'
+2026-11-11 18:11:48,796 [INFO] ======================================================================
+2026-11-11 18:11:48,798 [INFO] 国家队宽基ETF资金行为监控系统启动
+2026-11-11 18:11:48,798 [INFO] ======================================================================
+2026-11-11 18:11:48,837 [INFO] 加载ETF监控池：11只
+2026-11-11 18:11:48,839 [INFO] ETF: 510300.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 1.0
+2026-11-11 18:11:48,839 [INFO] ETF: 510310.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-11 18:11:48,839 [INFO] ETF: 510330.SH | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-11 18:11:48,839 [INFO] ETF: 159919.SZ | 沪深300ETF | 指数分类: 沪深300 | 权重: 0.5
+2026-11-11 18:11:48,839 [INFO] ETF: 510050.SH | 上证50ETF | 指数分类: 上证50 | 权重: 1.0
+2026-11-11 18:11:48,840 [INFO] ETF: 510500.SH | 中证500ETF | 指数分类: 中证500 | 权重: 1.0
+2026-11-11 18:11:48,840 [INFO] ETF: 512100.SH | 中证1000ETF | 指数分类: 中证1000 | 权重: 1.0
+2026-11-11 18:11:48,840 [INFO] ETF: 159845.SZ | 中证1000ETF | 指数分类: 中证1000 | 权重: 0.5
+2026-11-11 18:11:48,840 [INFO] ETF: 159915.SZ | 创业板ETF | 指数分类: 创业板 | 权重: 1.0
+2026-11-11 18:11:48,840 [INFO] ETF: 588000.SH | 科创50ETF | 指数分类: 科创50 | 权重: 1.0
+2026-11-11 18:11:48,841 [INFO] ETF: 563360.SH | 中证A500ETF | 指数分类: 中证A500 | 权重: 1.0
+2026-11-11 18:11:48,844 [INFO] 最新完整交易日：2026-11-11
+2026-11-11 18:11:48,856 [INFO] 读取ETF日线完成：231条，涉及11只ETF
+2026-11-11 18:11:48,872 [INFO] 生成ETF个体监控结果：11条
+2026-11-11 18:11:48,881 [INFO] 市场汇总：{'trade_date': datetime.date(2026, 11, 11), 'etf_count': 11, 'active_index_count': 7, 'abnormal_volume_count': 0, 'support_count': 0, 'sell_pressure_count': 0, 'support_score': np.float64(27.62), 'sell_pressure_score': np.float64(7.32), 'market_signal': 'NORMAL', 'market_description': '宽基ETF整体表现正常，暂未出现明显异常'}
+2026-11-11 18:11:48,889 [INFO] ETF个体结果写入完成：11条
+2026-11-11 18:11:48,891 [INFO] 市场级别结果写入完成
+2026-11-11 18:11:48,898 [INFO] 数据库事务提交成功
+2026-11-11 18:11:48,906 [INFO] ETF资金行为监控完成

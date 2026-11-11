@@ -426,7 +426,7 @@ def sync_sector_data():
 
         FROM stock_sector_relation
 
-        WHERE sector_name LIKE '行业-%%'
+        WHERE (sector_name LIKE '行业-%%' OR sector_name LIKE '概念-%%')
 
     """
 
@@ -781,7 +781,7 @@ def sync_sector_data():
             .replace(
                 '行业-',
                 ''
-            )
+            ).replace('概念-', '')
         )
 
 

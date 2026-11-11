@@ -15,6 +15,7 @@ PIPELINE_QUEUE = [
     # 更新因子表 rsi macd boll
     r"C:\ws\trading-polices\Database\因子数据库\UPDATE_FACTORS_INCREMENTAL.py",
     # 更新分时数据库 从这个表里寻找资金异动
+    r"C:\ws\trading-polices\Database\etf\ETF_CAPITAL_MONITOR.py",
     # r"C:\ws\trading-polices\Database\分时数据\SYNC_30D_MINUTES.py",
     # 大盘的情绪分析
     r"C:\ws\trading-polices\Util\MARKET_SENTIMENT.py",
@@ -25,7 +26,8 @@ PIPELINE_QUEUE = [
     # 筹码数据 
     r"C:\ws\trading-polices\Database\筹码\CALC_CHIP_DISTRIBUTION.py",
     # 找到 资金异动
-    r"C:\ws\trading-polices\Polices\资金异动\CAPITAL_ABNORMAL_SCAN_DATABASE.py",
+    # r"C:\ws\trading-polices\Polices\资金异动\CAPITAL_ABNORMAL_SCAN_DATABASE.py",
+    r"C:\ws\trading-polices\Polices\资金异动\CAPITAL_ABNORMAL_V2.py",
     # AKShare always encountered Remote end closed connection without response
     # 更新同花顺资金流向
     r"c:\ws\trading-polices\AKShare\SYNC_THS_FLOW_TO_DB.py", 
@@ -34,6 +36,7 @@ PIPELINE_QUEUE = [
     # r"C:\ws\trading-polices\Polices\主线\FIND_THEME_LEADER_FINAL.py",
     # 换手率和量比 确定启动阶段
     # 大盘的情绪分析
+    r"C:\ws\trading-polices\Util\calculate_sector_scores_v4_minute_snapshot.py",
     r"C:\ws\trading-polices\Util\calculate_sector_scores.py",
     r"C:\ws\trading-polices\Watchlist\SYNC_MOMENTUM_STAGES.py",
     # macd 水上金叉
@@ -134,6 +137,13 @@ def run_one_cycle(cycle_count):
             script_name = os.path.basename(script_path)
             print(f"⏳ 跳过任务: {script_name} (原因: 15:00后不再snapshot 板块breadth信息)")
             continue
+
+        # 逻辑：如果路径中包含 "ETF_CAPITAL_MONITOR" 字符串，且当前时间 < 15:00
+        if "ETF_CAPITAL_MONITOR" in script_path and now_time < datetime.time(15, 25):
+            script_name = os.path.basename(script_path)
+            print(f"⏳ 跳过任务: {script_name} (原因: 15:25之前不执行ETF统计.)")
+            continue
+        
             
         script_name = os.path.basename(script_path)
         print(f"▶️  [{i}/{len(PIPELINE_QUEUE)}] 正在执行: {script_name}...")

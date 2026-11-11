@@ -165,8 +165,9 @@ def calculate_sector_scores_v4():
         for prefix in ["行业-", "概念-", "申万-", "中信-"]:
             if clean_name.startswith(prefix):
                 clean_name = clean_name[len(prefix):]
-                
-        for suffix in ["Ⅱ", "Ⅲ", "概念", "行业"]:
+
+        # 概念 和 行业 在词尾不删除 
+        for suffix in ["Ⅱ", "Ⅲ"]: 
             if clean_name.endswith(suffix):
                 clean_name = clean_name[:-len(suffix)]
                 
@@ -706,12 +707,18 @@ def calculate_sector_scores_v4():
         # =====================================================
         # Save sector result
         # =====================================================
+        
+        # 板块成分股平均涨跌幅：按股票去重后计算，避免同一股票重复计入
+        avg_pct_change = unique_group['chg_pct'].mean()
+        avg_pct_change = round(float(avg_pct_change), 3) if pd.notna(avg_pct_change) else None
 
         sector_results.append({
 
             'trade_date': today,
 
             'sector_name': name,
+
+            'avg_pct_change': avg_pct_change,
 
             'money_score': m_score,
 
@@ -870,27 +877,28 @@ def calculate_sector_scores_v4():
     # Negative = ranking dropped
     # =========================================================
 
+    # 获取本次计算时间之前的最近一份盘中快照
     previous_snapshot_sql = text("""
         SELECT
             sector_name,
             rank_pos
         FROM stk_sector_scores
         WHERE trade_date = :trade_date
-          AND snapshot_time IS NOT NULL
           AND snapshot_time = (
               SELECT MAX(snapshot_time)
               FROM stk_sector_scores
               WHERE trade_date = :trade_date
                 AND snapshot_time IS NOT NULL
+                AND snapshot_time < :current_snapshot_time
           )
     """)
 
     with engine_review.connect() as conn:
-
         previous_rows = conn.execute(
             previous_snapshot_sql,
             {
-                "trade_date": today
+                "trade_date": today,
+                "current_snapshot_time": snapshot_time
             }
         ).fetchall()
 
@@ -1075,6 +1083,7 @@ def calculate_sector_scores_v4():
             attack_score,
             continuity_score,
             total_score,
+            avg_pct_change,
             rank_pos,
             persistence_7d,
             is_leader,
@@ -1095,6 +1104,7 @@ def calculate_sector_scores_v4():
             :attack_score,
             :continuity_score,
             :total_score,
+            :avg_pct_change,
             :rank_pos,
             :persistence_7d,
             :is_leader,
@@ -1109,6 +1119,9 @@ def calculate_sector_scores_v4():
 
             total_score =
                 VALUES(total_score),
+            
+            avg_pct_change =
+                VALUES(avg_pct_change),
 
             rank_pos =
                 VALUES(rank_pos),
