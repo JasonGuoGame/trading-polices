@@ -190,7 +190,7 @@ def sync_sector_data():
 
 
     # ========================================================
-    # 1. 获取个股价格数据
+    # 1. 获取个股价格与成交额数据
     # ========================================================
 
     idx_str = "','".join(INDEX_LIST)
@@ -200,7 +200,8 @@ def sync_sector_data():
         SELECT
             symbol,
             trade_date,
-            close
+            close,
+            amount
 
         FROM stk_daily_kline
 
@@ -231,6 +232,32 @@ def sync_sector_data():
             'trade_date'
         ],
         keep='last'
+    )
+
+
+    # --------------------------------------------------------
+    # 提取今日个股成交额 & 全市场总成交额（去重）
+    # --------------------------------------------------------
+
+    df_today_amt = df_all[
+        df_all['trade_date'] == today
+    ].copy()
+
+    df_today_amt['amount'] = (
+        pd.to_numeric(
+            df_today_amt['amount'],
+            errors='coerce'
+        )
+        .fillna(0.0)
+    )
+
+    amount_map = (
+        df_today_amt
+        .set_index('symbol')['amount']
+    )
+
+    market_amount = float(
+        amount_map.sum()
     )
 
 
@@ -610,6 +637,24 @@ def sync_sector_data():
             )
 
 
+            # ------------------------------------------------
+            # 成交额与全市场占比
+            # ------------------------------------------------
+
+            b_amt = float(
+                amount_map
+                .reindex(subset_symbols)
+                .fillna(0.0)
+                .sum()
+            )
+
+            b_ratio = (
+                round(b_amt / market_amount * 100, 4)
+                if market_amount > 0
+                else 0.0
+            )
+
+
             final_records.append({
 
                 'trade_date':
@@ -661,7 +706,13 @@ def sync_sector_data():
 
                 # 宽基没有行业排名
                 'rank_change':
-                    0
+                    0,
+
+                'sector_amount':
+                    round(b_amt, 2),
+
+                'amount_ratio':
+                    b_ratio
             })
 
 
@@ -693,6 +744,13 @@ def sync_sector_data():
     )
 
 
+    df_rel['amount'] = (
+        df_rel['symbol']
+        .map(amount_map)
+        .fillna(0.0)
+    )
+
+
     df_rel = df_rel.dropna(
         subset=['is_up']
     )
@@ -709,7 +767,8 @@ def sync_sector_data():
             'is_up': ['sum', 'count'],
             'h20': 'sum',
             'h60': 'sum',
-            'h250': 'sum'
+            'h250': 'sum',
+            'amount': 'sum'
         })
         .reset_index()
     )
@@ -727,7 +786,9 @@ def sync_sector_data():
 
         'high_60d_count',
 
-        'high_250d_count'
+        'high_250d_count',
+
+        'sector_amount'
     ]
 
 
@@ -849,6 +910,21 @@ def sync_sector_data():
             )
 
 
+        # ----------------------------------------------------
+        # 行业成交额与全市场占比
+        # ----------------------------------------------------
+
+        sec_amt = float(
+            row['sector_amount']
+        )
+
+        amt_ratio = (
+            round(sec_amt / market_amount * 100, 4)
+            if market_amount > 0
+            else 0.0
+        )
+
+
         # ====================================================
         # 保存记录
         # ====================================================
@@ -900,7 +976,13 @@ def sync_sector_data():
                 snapshot_time,
 
             'rank_change':
-                int(rank_change)
+                int(rank_change),
+
+            'sector_amount':
+                round(sec_amt, 2),
+
+            'amount_ratio':
+                amt_ratio
         })
 
 
@@ -956,7 +1038,10 @@ def sync_sector_data():
             high_250d_count,
 
             snapshot_time,
-            rank_change
+            rank_change,
+
+            sector_amount,
+            amount_ratio
 
         )
 
@@ -980,7 +1065,10 @@ def sync_sector_data():
             :high_250d_count,
 
             :snapshot_time,
-            :rank_change
+            :rank_change,
+
+            :sector_amount,
+            :amount_ratio
 
         )
 
@@ -1014,7 +1102,13 @@ def sync_sector_data():
                 VALUES(created_at),
 
             rank_change =
-                VALUES(rank_change)
+                VALUES(rank_change),
+
+            sector_amount =
+                VALUES(sector_amount),
+
+            amount_ratio =
+                VALUES(amount_ratio)
 
     """)
 

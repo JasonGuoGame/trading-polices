@@ -7,7 +7,7 @@ from sqlalchemy import create_engine, text
 TXT_PATH = "燃料电池.txt"
 
 # 用户指定的板块名称
-SECTOR_NAME = "行业-食品加工制造"
+SECTOR_NAME = "行业-航空装备"
 
 
 # ================= 2. 数据库配置 =================

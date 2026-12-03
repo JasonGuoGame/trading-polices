@@ -6,17 +6,17 @@ from sqlalchemy import create_engine, text
 TXT_PATH = "etf.txt"
 
 # 本次统一设置的 ETF 分类
-ETF_TYPE = "STOCK"
-ETF_SUB_TYPE = "INDUSTRY"
+# ETF_TYPE = "STOCK"
+# ETF_SUB_TYPE = "HK_EQUITY"
 
 # ETF 对应的具体行业
 # 宽基 ETF 不属于具体行业，因此默认设置为空
-INDUSTRY_NAME = "创业板算力"
+# INDUSTRY_NAME = ""
 
 # 例如：
-# ETF_TYPE = "STOCK"
-# ETF_SUB_TYPE = "INDUSTRY"
-# INDUSTRY_NAME = "半导体"
+ETF_TYPE = "STOCK"
+ETF_SUB_TYPE = "INDUSTRY"
+INDUSTRY_NAME = "金融科技"
 
 
 # ================= 2. 数据库配置 =================
